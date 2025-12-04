@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: collector-service
+  
+  data:
+    mongodb:
+      logs:
+        uri: mongodb://localhost:27017/logs_db
+      metadata:
+        uri: mongodb://localhost:27018/metadata_db
+
+server:
+  port: 8080
+
+jwt:
+  secret: mySecretKeyForJWTTokenGenerationThatIsAtLeast256BitsLong
+
+logging:
+  level:
+    com.monitoring.collector: DEBUG
+    org.springframework.data.mongodb: INFO
+

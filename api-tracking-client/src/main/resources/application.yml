@@ -1,0 +1,15 @@
+monitoring:
+  service-name: ${SERVICE_NAME:my-service}
+  collector-url: ${COLLECTOR_URL:http://localhost:8080}
+  rate-limit:
+    service: ${RATE_LIMIT_SERVICE:default}
+    limit: ${RATE_LIMIT:100}
+
+spring:
+  application:
+    name: api-tracking-client
+
+logging:
+  level:
+    com.monitoring.tracking: DEBUG
+

@@ -1,0 +1,23 @@
+services:
+  mongo-logs:
+    image: mongo:7.0
+    container_name: mongo-logs
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: logs_db
+    volumes:
+      - mongo-logs-data:/data/db
+    networks:
+      - monitoring-network
+    restart: unless-stopped
+    command: mongod --bind_ip_all
+
+volumes:
+  mongo-logs-data:
+    driver: local
+
+networks:
+  monitoring-network:
+    driver: bridge
+

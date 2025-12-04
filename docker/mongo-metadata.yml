@@ -1,0 +1,23 @@
+services:
+  mongo-metadata:
+    image: mongo:7.0
+    container_name: mongo-metadata
+    ports:
+      - "27018:27017"
+    environment:
+      MONGO_INITDB_DATABASE: metadata_db
+    volumes:
+      - mongo-metadata-data:/data/db
+    networks:
+      - monitoring-network
+    restart: unless-stopped
+    command: mongod --bind_ip_all
+
+volumes:
+  mongo-metadata-data:
+    driver: local
+
+networks:
+  monitoring-network:
+    driver: bridge
+
